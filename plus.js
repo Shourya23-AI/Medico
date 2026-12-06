@@ -83,7 +83,8 @@ var PAN = {
     ['Alkaline Phosphatase (ALP)', '30.00 - 120.00', 'U/L'], ['Total Protein', '5.70 - 8.20', 'g/dL'], ['Albumin', '3.20 - 4.80', 'g/dL'],
     ['Sodium (Na+)', '135.00 - 145.00', 'mEq/L'], ['Potassium (K+)', '3.50 - 5.00', 'mEq/L'], ['Chloride (Cl-)', '98.00 - 107.00', 'mEq/L']] },
   lab_dengue: { g: 'Dengue Fever Panel', title: 'SEROLOGY - DENGUE FEVER PANEL', spec: 'Serum (2 ml)', rows: [
-    ['Dengue Antibody IgG (ELISA)', '1.80 - 2.20', 'Index'], ['Dengue Antibody IgM (ELISA)', '0.90 - 1.10', 'Index']] },
+    ['Dengue Antibody IgG (ELISA)', '1.80 - 2.20', 'Index'], ['Dengue Antibody IgM (ELISA)', '0.90 - 1.10', 'Index']],
+    interp: 'IgM positive suggests recent / primary dengue infection (appears 4-5 days after onset of fever and persists for 2-3 months). IgG positive suggests past or secondary dengue infection. IgM and IgG both positive may indicate a recent or secondary infection. Correlate clinically; NS1 antigen is recommended in the first 5 days of fever. Repeat after 7-10 days if clinically indicated.' },
   lab_widal: { g: 'Widal Test', title: 'SEROLOGY - WIDAL TEST', spec: 'Serum', rows: [
     ['TO (Typhoid O Antigen)', '< 1:80', 'Titre'], ['TH (Typhoid H Antigen)', '< 1:80', 'Titre'], ['AO (Paratyphoid A O Antigen)', '< 1:80', 'Titre'], ['AH (Paratyphoid A H Antigen)', '< 1:80', 'Titre']] },
   lab_scrub: { g: 'Scrub Typhus Antibody', title: 'SEROLOGY - SCRUB TYPHUS ANTIBODY', spec: 'Serum', note: 'Cut off OD: 0.32', rows: [
@@ -94,6 +95,32 @@ var PAN = {
     ['HIV - 1', 'Negative', ''], ['HIV - 2', 'Negative', '']] },
   lab_vdrl: { g: 'VDRL', title: 'SEROLOGY & IMMUNOLOGY - VDRL', spec: 'Serum', note: 'Titres of >1:8 and rising titres are significant.', rows: [
     ['VDRL', 'Non-reactive', '']] }
+  ,
+  lab_sugar: { g: 'Blood Sugar (FBS / PP / RBS / HbA1c)', title: 'BIOCHEMISTRY - BLOOD SUGAR', spec: 'Plasma / Whole Blood (EDTA)', rows: [
+    ['Fasting Blood Sugar (FBS)', '70 - 100', 'mg/dL'], ['Post Prandial Blood Sugar (PPBS)', '70 - 140', 'mg/dL'], ['Random Blood Sugar (RBS)', '70 - 140', 'mg/dL'], ['HbA1c', '4.0 - 5.6', '%']] },
+  lab_thyroid: { g: 'Thyroid Profile (T3, T4, TSH)', title: 'HORMONES - THYROID PROFILE', spec: 'Serum', rows: [
+    ['Total T3', '0.80 - 2.00', 'ng/mL'], ['Total T4', '5.10 - 14.10', 'ug/dL'], ['TSH', '0.27 - 4.20', 'uIU/mL']] },
+  lab_vit: { g: 'Vitamin B12 & Vitamin D3', title: 'HORMONES & VITAMINS - VITAMIN B12 / VITAMIN D3', spec: 'Serum', rows: [
+    ['Vitamin B12', '200 - 900', 'pg/mL'], ['Vitamin D3 (25-OH)', '30 - 100', 'ng/mL']] },
+  lab_elec: { g: 'Electrolytes', title: 'BIOCHEMISTRY - SERUM ELECTROLYTES', spec: 'Serum', rows: [
+    ['Sodium (Na+)', '135 - 145', 'mmol/L'], ['Potassium (K+)', '3.5 - 5.0', 'mmol/L'], ['Chloride (Cl-)', '98 - 107', 'mmol/L']] },
+  lab_arthritis: { g: 'CRP, RA Factor, ASO, Uric Acid', title: 'SEROLOGY & BIOCHEMISTRY - CRP / RA FACTOR / ASO / URIC ACID', spec: 'Serum', rows: [
+    ['C-Reactive Protein (CRP)', '< 6.0', 'mg/L'], ['RA Factor', '< 14', 'IU/mL'], ['ASO Titre', '< 200', 'IU/mL'], ['Uric Acid', 'M: 3.5 - 7.2 / F: 2.6 - 6.0', 'mg/dL']] },
+  lab_minerals: { g: 'Calcium, Phosphorus, Iron', title: 'BIOCHEMISTRY - CALCIUM / PHOSPHORUS / IRON', spec: 'Serum', rows: [
+    ['Calcium', '8.5 - 10.5', 'mg/dL'], ['Phosphorus', '2.4 - 5.1', 'mg/dL'], ['Serum Iron', '60 - 170', 'ug/dL']] },
+  lab_fever: { g: 'Malaria, Dengue, Typhoid (Rapid)', title: 'SEROLOGY - MALARIA / DENGUE / TYPHOID', spec: 'Whole Blood / Serum', note: 'Rapid card tests are screening tests; confirm doubtful results by standard methods.', rows: [
+    ['Malaria Parasite (MP) - P. vivax', 'Not detected', ''], ['Malaria Parasite (MP) - P. falciparum', 'Not detected', ''], ['Dengue NS1 Antigen', 'Negative', ''], ['Dengue IgM', 'Negative', ''], ['Dengue IgG', 'Negative', ''], ['Typhoid IgM (Typhidot)', 'Negative', ''], ['Typhoid IgG (Typhidot)', 'Negative', '']] },
+  lab_viral: { g: 'HBsAg, HIV, HCV', title: 'SEROLOGY & IMMUNOLOGY - HBsAg / HIV / HCV', spec: 'Serum', note: 'Rapid card tests are screening tests; false positive and false negative results may occur. Advise: kindly confirm by ELISA.', rows: [
+    ['HBsAg', 'Non-reactive', ''], ['HIV I & II', 'Non-reactive', ''], ['HCV', 'Non-reactive', '']] },
+  lab_stool: { g: 'Stool Routine (R/E)', title: 'CLINICAL PATHOLOGY - STOOL ROUTINE EXAMINATION', spec: 'Stool', rows: [
+    'Physical Examination', ['Colour', 'Brown', ''], ['Consistency', 'Semi-solid / Formed', ''], ['Mucus', 'Absent', ''], ['Blood', 'Absent', ''], ['Reaction', 'Alkaline / Neutral', ''],
+    'Microscopic Examination', ['Pus Cells', '0 - 2', '/HPF'], ['RBC', 'Nil', '/HPF'], ['Ova', 'Not seen', ''], ['Cyst', 'Not seen', ''], ['Trophozoites', 'Not seen', ''], ['Undigested Food / Others', 'Nil', '']] },
+  lab_preg: { g: 'Pregnancy Test (UPT)', title: 'CLINICAL PATHOLOGY - URINE PREGNANCY TEST (UPT)', spec: 'Urine', note: 'Card method (hCG detection). Early morning sample preferred.', rows: [
+    ['Urine Pregnancy Test (hCG)', 'Negative', '']] },
+  lab_ntprobnp: { g: 'NT-proBNP', title: 'CARDIAC MARKER - NT-proBNP', spec: 'Serum', note: 'Method: CLIA', rows: [
+    ['NT-proBNP', '< 125', 'pg/mL']] },
+  lab_trop: { g: 'Troponin-I', title: 'HORMONES & MARKER - TROPONIN-I', spec: 'Serum', note: 'Clinical Information: Cardiac troponin I (cTnI) is a sensitive and specific marker of myocardial injury. It plays a crucial role in diagnosing and managing acute myocardial infarction (AMI). Method: CLIA', rows: [
+    ['Troponin-I', '0 - 0.1', 'ng/mL']] }
 };
 (function register() {
   var us = TEMPLATE_GROUPS.usg, at = us.findIndex(function (x) { return x.key === 'cert_medical'; });
@@ -104,7 +131,7 @@ var PAN = {
     us.splice((at < 0 ? us.length : at) + i, 0, { key: k, label: t.g });
   });
   Object.keys(PAN).forEach(function (k) {
-    var p = PAN[k], f = { notes: p.note || '' };
+    var p = PAN[k], f = { notes: p.note || '' }; if (p.interp !== undefined) f.interp = p.interp;
     p.rows.forEach(function (r, i) { if (typeof r !== 'string') { f['r' + i + 'V'] = ''; f['r' + i + 'R'] = r[1]; } });
     TEMPLATES[k] = { title: p.title, patient: Object.assign({}, blank, { labNo: '', specimen: p.spec }), fields: f, ph: {} };
     TEMPLATE_GROUPS.pathology.push({ key: k, label: p.g });
@@ -141,7 +168,8 @@ window.renderUsgFields = function (fc, f) {
       '<label class="lab-v col-span-3"><small>Result</small>' + inp('r' + i + 'V', 'font-bold') + '</label>' +
       '<label class="lab-r col-span-3"><small>Reference</small>' + inp('r' + i + 'R', '') + '</label>' +
       '<span class="lab-u col-span-2 text-[10px] text-slate-500">' + E(r[2]) + '</span></div>';
-  }).join('') + '<div><label class="block font-medium">Notes</label><input type="text" value="' + E(f.notes) + '" ' + UD('notes') + ' class="w-full border rounded p-1"></div>';
+  }).join('') + '<div><label class="block font-medium">Notes</label><input type="text" value="' + E(f.notes) + '" ' + UD('notes') + ' class="w-full border rounded p-1"></div>' +
+    (P.interp !== undefined ? '<div><label class="block font-medium">Interpretation (editable)</label><textarea rows="6" ' + UD('interp') + ' class="w-full border rounded p-1">' + E(f.interp === undefined ? P.interp : f.interp) + '</textarea></div>' : '');
   document.getElementById('form-fields-container').appendChild(fc);
 };
 var oUP = window.renderUsgPreview;
@@ -163,6 +191,7 @@ window.renderUsgPreview = function (body, f) {
       if (!String(v || '').trim() && !(P === PAN.lab_bg)) return '';
       return '<tr><td class="border border-slate-300 p-2 font-semibold">' + E(r[0]) + '</td><td class="border border-slate-300 p-2 text-center font-bold" style="' + (fl ? 'color:#b91c1c' : '') + '">' + E(v) + (fl ? ' <sup>' + fl + '</sup>' : '') + '</td><td ' + th + '>' + E(ref) + '</td><td ' + th + '>' + E(r[2]) + '</td></tr>';
     }).join('') + '</tbody></table>' + (f.notes ? '<p class="mt-3 text-[11px] text-slate-600 font-sans"><b>Note:</b> ' + E(f.notes) + '</p>' : '') +
+    (String(f.interp === undefined ? (P.interp || '') : f.interp).trim() ? '<div class="mt-3 border border-slate-300 p-2 text-[11px] font-sans"><b>Interpretation</b><br>' + E(f.interp === undefined ? P.interp : f.interp).replace(/\n/g, '<br>') + '</div>' : '') +
     '<p class="mt-2 text-[10px] text-slate-400 font-sans">H = above range, L = below range. Only tests with a result entered are printed.</p>';
 };
 
